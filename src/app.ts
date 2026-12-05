@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import authRouter from "./auth/auth.routes";
+import bookRoutes from "./modules/books/book.route";
 const app = express();
 
 // Middlewares
@@ -16,5 +17,6 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/books", bookRoutes);
 
 export default app;
